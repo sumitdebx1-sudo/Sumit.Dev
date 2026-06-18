@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #6366F1;
+  --color-secondary: #06B6D4;
+  --color-accent: #8B5CF6;
+  --color-success: #10B981;
+  --color-bg-dark: #050816;
+  --color-muted-text: #94A3B8;
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050816;
+  --foreground: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Base ──────────────────────────────────── */
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── FUTURISTIC AURORA BACKGROUND ─────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    /* top-left violet bloom */
+    radial-gradient(ellipse 80% 60% at 10% -10%, rgba(99, 102, 241, 0.20) 0%, transparent 60%),
+    /* top-right cyan aurora */
+    radial-gradient(ellipse 70% 50% at 90% 5%, rgba(6, 182, 212, 0.14) 0%, transparent 55%),
+    /* center purple mid-glow */
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(139, 92, 246, 0.10) 0%, transparent 65%),
+    /* bottom-left teal */
+    radial-gradient(ellipse 60% 40% at 5% 95%, rgba(20, 184, 166, 0.10) 0%, transparent 60%),
+    /* bottom-right indigo */
+    radial-gradient(ellipse 50% 40% at 95% 95%, rgba(79, 70, 229, 0.12) 0%, transparent 55%),
+    /* base dark */
+    linear-gradient(160deg, #050816 0%, #080d22 40%, #05101e 70%, #050816 100%);
+  pointer-events: none;
+}
+
+/* Animated top aurora shimmer */
+body::after {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -20%;
+  width: 140%;
+  height: 70%;
+  z-index: -1;
+  background: conic-gradient(
+    from 180deg at 50% 30%,
+    rgba(99, 102, 241, 0.06) 0deg,
+    rgba(139, 92, 246, 0.05) 60deg,
+    rgba(6, 182, 212, 0.04) 120deg,
+    rgba(99, 102, 241, 0.06) 180deg,
+    transparent 220deg
+  );
+  filter: blur(60px);
+  animation: aurora-drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes aurora-drift {
+  0%   { transform: translateX(-5%) rotate(-2deg) scale(1); }
+  50%  { transform: translateX(3%) rotate(1deg) scale(1.05); }
+  100% { transform: translateX(-3%) rotate(-1deg) scale(0.98); }
+}
+
+/* ── Apple-style Grid ─────────────────────── */
+.grid-bg {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+}
+
+/* ── Apple-style Glassmorphism ─────────────── */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.038);
+  backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(139, 92, 246, 0.20);
+  box-shadow:
+    0 8px 32px rgba(99, 102, 241, 0.10),
+    0 0 0 1px rgba(139, 92, 246, 0.08),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* ── Glow border animated ─────────────────── */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6, #06B6D4);
+  background-size: 300% 300%;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: glow-shift 8s linear infinite;
+}
+.glow-border:hover::after { opacity: 1; }
+
+@keyframes glow-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Timeline progress line ───────────────── */
+.timeline-progress-line {
+  background: linear-gradient(to bottom, #6366F1 0%, #8B5CF6 50%, #06B6D4 100%);
+  box-shadow: 0 0 12px rgba(99,102,241,0.7), 0 0 30px rgba(139,92,246,0.3);
+}
+
+/* ── Apple-style Ambient glow blobs ─────── */
+.tech-glow-circle {
+  filter: blur(80px);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #050816; }
+::-webkit-scrollbar-thumb {
+  background: rgba(99,102,241,0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99,102,241,0.60);
+}
+
+/* ── Hide native cursor on desktop ─────── */
+@media (min-width: 1024px) {
+  .custom-cursor-enabled,
+  .custom-cursor-enabled * {
+    cursor: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Text selection ─────────────────────── */
+::selection {
+  background: rgba(99, 102, 241, 0.35);
+  color: #fff;
+}
+
+/* ── Fade-in for sections ───────────────── */
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }

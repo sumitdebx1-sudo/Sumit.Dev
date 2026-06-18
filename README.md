@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SUMIT.DEV Portfolio 🚀
 
-## Getting Started
+A premium, interactive personal portfolio website designed with an Apple UI aesthetic, featuring neon-glowing gradients, smooth framer-motion micro-interactions, responsive bento grids, and automated digital agency tools.
 
-First, run the development server:
+Live Demo (Digi Up-Lift Agency): [https://digi-uplift-premium.vercel.app/](https://digi-uplift-premium.vercel.app/)  
+SaaS Platform: [https://digitoolzbox.com](https://digitoolzbox.com)
 
+---
+
+## ✨ Key Features
+
+- **Apple-Style Glassmorphism UI**: Harmonious radial-gradient meshes, neon shadows, frosted panels, and smooth transitions built on TailwindCSS and Framer Motion.
+- **Custom Cursor System**: Desktop-only custom neon volt cursor with magnetic scaling states (for buttons, links, project nodes, etc.).
+- **Interactive Timeline**: Scroll-driven glowing neon progress line mapping out education, professional career support history (Amazon, Myntra, TSECL), and founded ventures (Digi Up-Lift, DigiToolzBox).
+- **Interactive Certifications Lightbox**: Fully custom modal zoom popup to showcase verified credentials (UEM, BizGurukul) in high resolution.
+- **Bento Grid Layout**: Modern, clean, responsive grid layout explaining current focus areas, numerical achievements, and tech stack domains.
+- **Optimized Tech Stack**: Expandable emoji tool walls detailing expertise across Web Dev, AI models (Claude, ChatGPT, Leonardo, ElevenLabs), and platforms (Hostinger, Cloudflare, Vercel).
+- **SEO & Performance Optimized**: Pre-configured dynamic sitemaps, semantic HTML5, zero TypeScript warnings, and Next.js remotePatterns config.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Core**: Next.js 16.2.9 (App Router, Turbopack)
+- **Styling**: Tailwind CSS, Vanilla CSS
+- **Animations**: Framer Motion
+- **Icons**: Lucide React
+- **Hosting / Deploy**: Vercel
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure you have [Node.js](https://nodejs.org/) installed (version 18+ recommended).
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sumitdebx1-sudo/sumit-portfolio.git
+   cd sumit-portfolio
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the portfolio live.
+
+### Build & Production Release
+
+To build the static optimized production bundle:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📂 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+SUMITFOLIO/
+├── public/
+│   ├── certs/                  ← Real certificate images
+│   ├── favicon.svg             ← Lightning volt S icon
+│   └── robots.txt
+├── src/
+│   ├── app/
+│   │   ├── globals.css         ← Apple UI design tokens & meshes
+│   │   ├── layout.tsx          ← SEO tags, favicon layout
+│   │   └── page.tsx            ← Main page assembler
+│   ├── components/
+│   │   ├── CustomCursor.tsx    ← Volt glow cursor system
+│   │   ├── Footer.tsx          ← Minimal clean footer
+│   │   └── sections/
+│   │       ├── Hero.tsx        ← Split landing page, circular avatar frame
+│   │       ├── Certifications.tsx ← Certificate grid + interactive lightbox modal
+│   │       ├── TechStack.tsx   ← Grouped tech stack cards
+│   │       ├── Timeline.tsx    ← Journey progress milestones
+│   │       └── ...
+│   └── lib/
+│       └── data.ts             ← Central portfolio data store
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🌐 Deploy to Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deploy immediately via the Vercel CLI:
+```bash
+npx vercel --prod
+```
+Or hook your GitHub repository to your Vercel Dashboard for instant CI/CD on every push.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 👤 Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Sumit Deb**
+- GitHub: [@sumitdebx1-sudo](https://github.com/sumitdebx1-sudo)
+- Email: sumitdebx1@gmail.com
